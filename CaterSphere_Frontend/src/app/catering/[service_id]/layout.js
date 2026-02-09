@@ -1,0 +1,13 @@
+"use client";
+import PageLoadLoader from "@/components/PageLoadLoader";
+import { useState, useEffect } from "react";
+
+export default function Layout({ children }) {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(false);
+  }, []);
+
+  return loading ? <PageLoadLoader /> : <>{children}</>;
+}
